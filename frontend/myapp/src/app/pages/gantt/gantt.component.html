@@ -1,0 +1,135 @@
+<div class="gantt-root" #ganttRoot>
+    <!-- ===== LEFT: Table pane ===== -->
+    <div
+        class="gantt-left"
+        [style.flexBasis.px]="leftPaneWidthPx()"
+        [style.maxWidth.px]="leftPaneWidthPx()"
+        [style.width.px]="leftPaneWidthPx()"
+    >
+        <div class="gantt-toolbar">
+            <button pButton type="button" label="Add task" icon="pi pi-plus" class="p-button-sm" (click)="addTask()"></button>
+            <button pButton type="button" label="Delete" icon="pi pi-trash" class="p-button-sm p-button-danger" [disabled]="!selectedId" (click)="deleteSelected()"></button>
+        </div>
+        <div #gridShell class="gantt-table-body">
+            <p-table
+                [value]="displayRows()"
+                dataKey="id"
+                selectionMode="single"
+                [(selection)]="selectedRow"
+                (onRowSelect)="onSelectRow()"
+                [scrollable]="true"
+                scrollHeight="flex"
+                styleClass="p-datatable-sm p-datatable-gridlines"
+            >
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th scope="col" style="width: 3.5rem">ID</th>
+                        <th scope="col" style="min-width: 12rem">Job Name</th>
+                        <th scope="col" style="min-width: 13rem">Resources</th>
+                        <th scope="col" style="width: 7rem">Start Date</th>
+                        <th scope="col" style="width: 5.5rem">Duration</th>
+                        <th scope="col" style="width: 5rem">Progress</th>
+                        <th scope="col" style="width: 6rem">Deps</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-row>
+                    <tr [pSelectableRow]="row">
+                        <td class="text-center">{{ row.id }}</td>
+                        <td>
+                            <div class="gantt-tree-name" [style.paddingLeft.px]="treeIndentPx(row)">
+                                <button
+                                    *ngIf="isProjectRow(row)"
+                                    class="gantt-tree-expander"
+                                    type="button"
+                                    (click)="toggleProject(row.id); $event.stopPropagation()"
+                                >
+                                    <i *ngIf="isProjectExpanded(row.id)" class="pi pi-chevron-down"></i>
+                                    <i *ngIf="!isProjectExpanded(row.id)" class="pi pi-chevron-right"></i>
+                                </button>
+                                <i *ngIf="isProjectRow(row)" class="pi pi-folder gantt-tree-icon"></i>
+                                <i *ngIf="isJalonRow(row)" class="pi pi-stop-circle-fill gantt-tree-icon gantt-tree-icon-jalon"></i>
+                                <input
+                                    class="p-inputtext p-component w-full gantt-cell-input gantt-tree-input"
+                                    [(ngModel)]="row.name"
+                                    (blur)="commitRow(row)"
+                                />
+                            </div>
+                        </td>
+                        <td>
+                            <input
+                                class="p-inputtext p-component w-full gantt-cell-input"
+                                [value]="formatResources(row.resources)"
+                                (blur)="commitResources(row, $any($event.target).value)"
+                            />
+                        </td>
+                        <td class="text-center">{{ formatDate(row.start) }}</td>
+                        <td class="text-center">{{ getDuration(row) }}</td>
+                        <td class="text-center">{{ row.progress }}</td>
+                        <td class="text-center">
+                            <input
+                                class="p-inputtext p-component w-full gantt-cell-input text-center"
+                                [value]="formatDeps(row.dependencies)"
+                                (change)="commitDeps(row.id, $any($event.target).value)"
+                            />
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <div
+        class="gantt-divider"
+        aria-label="Resize Gantt panels"
+        (pointerdown)="startResize($event)"
+    ></div>
+
+    <!-- ===== RIGHT: Gantt timeline ===== -->
+    <div class="gantt-right">
+        <div class="gantt-toolbar gantt-toolbar-right">
+            <div class="flex flex-wrap align-items-center gap-2">
+                <button pButton type="button" label="Week" class="p-button-sm" [disabled]="true"></button>
+            </div>
+            <div class="flex flex-wrap align-items-center gap-2">
+                <p-multiSelect
+                    [options]="workingDayOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [showClear]="false"
+                    [display]="'chip'"
+                    [style]="{ width: '14rem' }"
+                    [placeholder]="'Working days'"
+                    [(ngModel)]="workingDaysModel"
+                ></p-multiSelect>
+
+                <p-dropdown
+                    [options]="gridLinesOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [style]="{ width: '12rem' }"
+                    [(ngModel)]="gridLinesModeModel"
+                ></p-dropdown>
+
+                <p-checkbox
+                    binary="true"
+                    [(ngModel)]="markNonWorkingDaysModel"
+                    inputId="markNonWorkingDays"
+                ></p-checkbox>
+                <label for="markNonWorkingDays" class="ml-1 mr-2">Mark non-working days</label>
+
+                    <button
+                        pButton
+                        type="button"
+                        [label]="showResourceLabel() ? 'Show: Resource' : 'Show: Task'"
+                        icon="pi pi-users"
+                        class="p-button-sm p-button-secondary"
+                        [outlined]="!showResourceLabel()"
+                        (click)="toggleGanttLabelMode()"
+                    ></button>
+                <button pButton type="button" icon="pi pi-download" class="p-button-sm p-button-secondary" pTooltip="Export PNG" (click)="exportPng()"></button>
+            </div>
+        </div>
+        <div #ganttHost class="ganttHost"></div>
+    </div>
+</div>

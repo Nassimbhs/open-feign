@@ -1,0 +1,458 @@
+/* ===== Root: side-by-side layout ===== */
+.gantt-root {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 9rem);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    background: var(--surface-card);
+    overflow: hidden;
+}
+
+/* ===== Left pane (table) ===== */
+.gantt-left {
+    flex: 0 0 auto;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0; /* allow child scroll containers to size correctly */
+}
+
+/* ===== Divider ===== */
+.gantt-divider {
+    flex: 0 0 6px;
+    width: 6px;
+    background: var(--primary-color);
+    opacity: 0.45;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+}
+
+/* ===== Right pane (gantt chart) ===== */
+.gantt-right {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* ===== Toolbars ===== */
+.gantt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface-50);
+    border-bottom: 1px solid var(--surface-border);
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    box-sizing: border-box;
+}
+
+.gantt-toolbar-right {
+    justify-content: space-between;
+}
+
+:host ::ng-deep .gantt-toolbar .p-multiselect {
+    height: 32px;
+    align-items: center;
+}
+
+:host ::ng-deep .gantt-toolbar label {
+    font-size: 0.8rem;
+    color: var(--text-color-secondary);
+    user-select: none;
+}
+
+/* ===== Table body ===== */
+.gantt-table-body {
+    flex: 1 1 0;
+    min-height: 0; /* required for scrollHeight="flex" to work */
+    overflow: hidden;
+}
+
+/* Ensure PrimeNG scroll area gets real height inside flex */
+:host ::ng-deep .p-datatable-scrollable-view {
+    height: 100%;
+}
+
+:host ::ng-deep .p-datatable-scrollable-body {
+    height: 100%;
+    overflow-y: auto;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-thead > tr {
+    height: 58px;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-thead > tr > th {
+    height: 58px;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-color-secondary);
+    background: var(--surface-50);
+    white-space: nowrap;
+    border-bottom: 2px solid var(--surface-200);
+    vertical-align: middle;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody > tr {
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
+    height: 42px;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    vertical-align: middle;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #d1d5db;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight > td {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.gantt-cell-input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.15rem 0.25rem !important;
+    font-size: 0.8rem !important;
+    height: auto !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== Table tree (projects -> tasks/jalons) ===== */
+.gantt-tree-name {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.gantt-tree-expander {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2563eb;
+    width: 1.2rem;
+    flex: 0 0 auto;
+}
+
+.gantt-tree-icon {
+    color: #2563eb;
+    font-size: 0.9rem;
+    flex: 0 0 auto;
+}
+
+.gantt-tree-icon-jalon {
+    color: #16a34a;
+}
+
+.gantt-tree-input {
+    flex: 1 1 auto;
+}
+
+.gantt-cell-input:focus {
+    background: var(--surface-50) !important;
+    border: 1px solid var(--primary-color) !important;
+    border-radius: 4px;
+}
+
+/* ===== Gantt host ===== */
+:host ::ng-deep .ganttHost {
+    flex: 1 1 0;
+    overflow: hidden;
+    position: relative;
+    background: var(--surface-card, #ffffff);
+}
+
+:host ::ng-deep .ganttHost svg {
+    display: block;
+    background: var(--surface-card, #ffffff);
+}
+
+:host ::ng-deep .ganttHost .grid-background {
+    fill: #ffffff !important;
+}
+
+/* Safety: ensure whole SVG stays light */
+:host ::ng-deep .ganttHost svg.gantt {
+    background: #ffffff !important;
+}
+
+/* Let Frappe's container handle its own scrolling */
+:host ::ng-deep .ganttHost .gantt-container {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    max-height: 100%;
+}
+
+/* Hover tooltip for timeline dates */
+:host ::ng-deep .ganttHost .timeline-hover-tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-9999px, -9999px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.25;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+}
+
+/* Row separators */
+:host ::ng-deep .ganttHost .row-line {
+    stroke: #d1d5db !important;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    shape-rendering: crispEdges;
+}
+
+/* Vertical grid lines (Frappe uses .grid-line and sometimes .tick) */
+:host ::ng-deep .ganttHost .grid-line,
+:host ::ng-deep .ganttHost .tick {
+    stroke: #e5e7eb !important;
+    stroke-width: 1px !important;
+    vector-effect: non-scaling-stroke;
+    shape-rendering: crispEdges;
+}
+
+/* Grid lines visibility modes (Frappe uses .grid-line for vertical, .row-line for horizontal) */
+:host ::ng-deep .ganttHost.grid-lines-none .grid-line,
+:host ::ng-deep .ganttHost.grid-lines-none .tick,
+:host ::ng-deep .ganttHost.grid-lines-none .row-line {
+    display: none !important;
+}
+
+:host ::ng-deep .ganttHost.grid-lines-vertical .row-line {
+    display: none !important;
+}
+
+:host ::ng-deep .ganttHost.grid-lines-horizontal .grid-line,
+:host ::ng-deep .ganttHost.grid-lines-horizontal .tick {
+    display: none !important;
+}
+
+/* Alternating rows */
+:host ::ng-deep .ganttHost .grid-row {
+    fill: #ffffff !important;
+}
+:host ::ng-deep .ganttHost .grid-row:nth-child(even) {
+    fill: #f8fafc !important;
+}
+
+/* Grid header */
+:host ::ng-deep .ganttHost .grid-header {
+    fill: #f1f5f9 !important;
+    stroke: #e5e7eb !important;
+}
+
+/* ===== Bars ===== */
+:host ::ng-deep .ganttHost .bar {
+    fill: #93c5fd !important;
+    rx: 4;
+    ry: 4;
+}
+
+:host ::ng-deep .ganttHost .bar-progress {
+    fill: #3b82f6 !important;
+    rx: 4;
+    ry: 4;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper:hover .bar {
+    fill: #7ab8f5 !important;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper:hover .bar-progress {
+    fill: #2563eb !important;
+}
+
+/* ===== Task labels ===== */
+:host ::ng-deep .ganttHost .bar-label {
+    pointer-events: none;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+:host ::ng-deep .ganttHost .bar-label.bar-label-outside {
+    fill: var(--text-color) !important;
+    font-weight: 500;
+}
+
+/* ===== Date headers ===== */
+:host ::ng-deep .ganttHost .lower-text,
+:host ::ng-deep .ganttHost .upper-text {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--text-color-secondary) !important;
+}
+
+:host ::ng-deep .ganttHost .upper-text {
+    display: none;
+}
+
+:host ::ng-deep .ganttHost .lower-text {
+    cursor: default;
+    font-weight: 700;
+    fill: #374151 !important;
+}
+
+:host ::ng-deep .ganttHost .lower-text:hover {
+    fill: var(--primary-color) !important;
+}
+
+:host ::ng-deep .ganttHost .day-header-box {
+    fill: #ffffff;
+    stroke: #d1d5db;
+    stroke-width: 1;
+}
+
+:host ::ng-deep .ganttHost .full-date-top {
+    fill: #374151 !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ===== Arrows ===== */
+:host ::ng-deep .ganttHost .arrow {
+    stroke: var(--text-color-secondary) !important;
+    stroke-width: 1.5px;
+}
+
+/* Today highlight */
+:host ::ng-deep .ganttHost .today-highlight {
+    fill: rgba(59, 130, 246, 0.08) !important;
+}
+
+/* ===== Tooltip ===== */
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper {
+    background: #1e293b !important;
+    color: #fff !important;
+    padding: 10px 14px !important;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    /* Shrink-wrap tooltip to its content width */
+    max-width: none !important;
+    width: max-content !important;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper,
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper * {
+    color: #fff !important;
+}
+
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper .pointer {
+    border-top-color: #1e293b !important;
+}
+
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper .gantt-popup-title {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+:host ::ng-deep .ganttHost .gantt-container .popup-wrapper .gantt-popup-row {
+    margin: 3px 0 0;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* ===== Baseline ===== */
+:host ::ng-deep .ganttHost .bar-wrapper.baseline .bar {
+    fill: var(--surface-300) !important;
+    opacity: 0.5;
+}
+
+/* ===== Critical path ===== */
+:host ::ng-deep .ganttHost .bar-wrapper.critical .bar {
+    stroke: var(--red-500) !important;
+    stroke-width: 2px;
+}
+
+/* ===== Selected bar ===== */
+:host ::ng-deep .ganttHost .bar-wrapper.active .bar {
+    stroke: #3b82f6;
+    stroke-width: 2px;
+}
+
+/* ===== Jalons (0-duration tasks) ===== */
+:host ::ng-deep .ganttHost .jalon-marker {
+    fill: #3b82f6 !important;
+    stroke: #1d4ed8 !important;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    shape-rendering: crispEdges;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper.active .jalon-marker {
+    fill: #60a5fa !important;
+    stroke: #1d4ed8 !important;
+    stroke-width: 2px !important;
+}
+
+/* ===== Projects: grey bars in Gantt ===== */
+:host ::ng-deep .ganttHost .bar-wrapper.project-grey .bar {
+    fill: #d1d5db !important;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper.project-grey .bar-progress {
+    fill: #9ca3af !important;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper.project-grey:hover .bar {
+    /* Keep grey even when hovering (Frappe hover styles turn bars blue). */
+    fill: #d1d5db !important;
+}
+
+:host ::ng-deep .ganttHost .bar-wrapper.project-grey:hover .bar-progress {
+    fill: #9ca3af !important;
+}
+
+/* ===== Responsive: stack on small screens ===== */
+@media (max-width: 1199px) {
+    .gantt-root {
+        flex-direction: column;
+        height: auto;
+    }
+    .gantt-left {
+        flex: 0 0 auto;
+        max-width: 100%;
+        height: 40vh;
+    }
+    .gantt-divider {
+        flex: 0 0 3px;
+        width: 100%;
+        height: 3px;
+    }
+    .gantt-right {
+        height: 45vh;
+    }
+}
