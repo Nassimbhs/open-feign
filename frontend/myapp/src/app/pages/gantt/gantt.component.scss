@@ -70,6 +70,50 @@
     user-select: none;
 }
 
+.gantt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--surface-card);
+    font-size: 0.8rem;
+    color: var(--text-color-secondary);
+}
+
+.gantt-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.gantt-legend-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    display: inline-block;
+}
+
+.gantt-legend-project {
+    background: #d1d5db;
+}
+
+.gantt-legend-task {
+    background: #93c5fd;
+}
+
+.gantt-legend-jalon {
+    background: #3b82f6;
+    transform: rotate(45deg);
+    border-radius: 1px;
+}
+
+.gantt-legend-nonworking {
+    background: rgba(148, 163, 184, 0.35);
+}
+
 /* ===== Table body ===== */
 .gantt-table-body {
     flex: 1 1 0;

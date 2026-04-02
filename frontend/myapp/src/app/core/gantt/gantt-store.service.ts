@@ -112,7 +112,7 @@ function createDemoTasks(): GanttTask[] {
         t('2', 'Define the target audience', 0, 2, 40, [], 'p1', ['Bob']),
         t('4', 'Prepare product sketch and notes', 1, 2, 30, ['1'], 'p1', ['Alice', 'Bob']),
         // Jalón under the project (0 duration)
-        t('5', 'Concept approval (jalon)', 2, 0, 0, ['2', '4'], 'p1', ['R&D Team']),
+        t('5', 'Concept approval (milestone)', 2, 0, 0, ['2', '4'], 'p1', ['R&D Team']),
         t('6', 'Market research', 5, 8, 25, ['5'], 'p1', ['Claire']),
 
         // ===== Project p2: tasks =====
@@ -120,7 +120,7 @@ function createDemoTasks(): GanttTask[] {
         t('14', 'Quality design', 15, 3, 40, [], 'p2', ['Eva']),
         t('15', 'Define reliability', 20, 4, 30, ['14'], 'p2', ['Dan']),
         // Jalón under the project (0 duration)
-        t('16', 'Identifying raw materials (jalon)', 20, 0, 0, ['14'], 'p2', ['Engineering Team']),
+        t('16', 'Identifying raw materials (milestone)', 20, 0, 0, ['14'], 'p2', ['Engineering Team']),
         t('17', 'Define cost plan', 22, 3, 35, ['16'], 'p2', ['FinOps']),
         t('18', 'Estimate manufacturing cost', 22, 3, 40, ['16'], 'p2', ['FinOps']),
     ];

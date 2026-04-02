@@ -130,6 +130,24 @@
                 <button pButton type="button" icon="pi pi-download" class="p-button-sm p-button-secondary" pTooltip="Export PNG" (click)="exportPng()"></button>
             </div>
         </div>
+        <div class="gantt-legend">
+            <div class="gantt-legend-item">
+                <span class="gantt-legend-swatch gantt-legend-project"></span>
+                <span>Project</span>
+            </div>
+            <div class="gantt-legend-item">
+                <span class="gantt-legend-swatch gantt-legend-task"></span>
+                <span>Task</span>
+            </div>
+            <div class="gantt-legend-item">
+                <span class="gantt-legend-swatch gantt-legend-jalon"></span>
+                <span>Milestone</span>
+            </div>
+            <div class="gantt-legend-item">
+                <span class="gantt-legend-swatch gantt-legend-nonworking"></span>
+                <span>Non-working day</span>
+            </div>
+        </div>
         <div #ganttHost class="ganttHost"></div>
     </div>
 </div>

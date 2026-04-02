@@ -1,0 +1,141 @@
+.wbs-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: calc(100vh - 9rem);
+}
+
+.wbs-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.75rem;
+    background: var(--surface-50);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+}
+
+.wbs-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wbs-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.wbs-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    background: var(--surface-card);
+}
+
+.wbs-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--text-color-secondary);
+}
+
+.wbs-legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.wbs-legend-project {
+    background: #65a30d;
+}
+
+.wbs-legend-phase {
+    background: #1d4ed8;
+}
+
+.wbs-legend-work-package {
+    background: #0284c7;
+}
+
+.wbs-chart-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    background:
+        linear-gradient(0deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+        var(--surface-card);
+    background-size: 32px 32px, 32px 32px, auto;
+    padding: 1rem;
+}
+
+:host ::ng-deep .wbs-chart .p-organizationchart-table td {
+    vertical-align: top;
+}
+
+.wbs-node {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    outline: none;
+    appearance: none;
+    background-clip: padding-box;
+    min-width: 180px;
+    text-align: center;
+    color: #fff;
+    padding: 0.75rem 0.9rem;
+    border-radius: 2px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.wbs-expandable {
+    cursor: pointer;
+}
+
+.wbs-node-label {
+    line-height: 1.2;
+}
+
+.wbs-node-toggle-icon {
+    font-size: 0.75rem;
+    opacity: 0.95;
+}
+
+.wbs-project {
+    background: #65a30d;
+}
+
+.wbs-phase {
+    background: #1d4ed8;
+}
+
+.wbs-work-package {
+    background: #0284c7;
+}
+
+:host ::ng-deep .wbs-chart .p-organizationchart-line-down,
+:host ::ng-deep .wbs-chart .p-organizationchart-line-left,
+:host ::ng-deep .wbs-chart .p-organizationchart-line-right,
+:host ::ng-deep .wbs-chart .p-organizationchart-line-top {
+    border-color: #6b7280 !important;
+    border-width: 1px !important;
+}
+
+.wbs-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+

@@ -86,6 +86,11 @@ export class AppMenu {
                         routerLink: ['/pages/gantt']
                     },
                     {
+                        label: 'WBS Design',
+                        icon: 'pi pi-fw pi-sitemap',
+                        routerLink: ['/pages/wbs-design']
+                    },
+                    {
                         label: 'Not Found',
                         icon: 'pi pi-fw pi-exclamation-circle',
                         routerLink: ['/pages/notfound']

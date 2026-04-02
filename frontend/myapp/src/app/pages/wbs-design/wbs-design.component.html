@@ -1,0 +1,81 @@
+<div class="wbs-root">
+    <div class="wbs-toolbar">
+        <h3 class="wbs-title">WBS Design</h3>
+        <div class="wbs-toolbar-actions">
+            <button pButton type="button" label="Expand All" icon="pi pi-plus-circle" class="p-button-sm p-button-secondary" (click)="expandAll()"></button>
+            <button pButton type="button" label="Collapse All" icon="pi pi-minus-circle" class="p-button-sm p-button-secondary" (click)="collapseAll()"></button>
+            <button pButton type="button" label="Add Work Package" icon="pi pi-plus" class="p-button-sm" (click)="openAddDialog()"></button>
+        </div>
+    </div>
+
+    <div class="wbs-legend">
+        <div class="wbs-legend-item">
+            <span class="wbs-legend-swatch wbs-legend-project"></span>
+            <span>Project</span>
+        </div>
+        <div class="wbs-legend-item">
+            <span class="wbs-legend-swatch wbs-legend-phase"></span>
+            <span>Phase</span>
+        </div>
+        <div class="wbs-legend-item">
+            <span class="wbs-legend-swatch wbs-legend-work-package"></span>
+            <span>Work Package</span>
+        </div>
+    </div>
+
+    <div class="wbs-chart-shell">
+        <p-organizationChart [value]="nodes()" styleClass="wbs-chart">
+            <ng-template let-node pTemplate="default">
+                <button
+                    type="button"
+                    class="wbs-node"
+                    [class.wbs-project]="node.data?.type === 'project'"
+                    [class.wbs-phase]="node.data?.type === 'phase'"
+                    [class.wbs-work-package]="node.data?.type === 'workPackage'"
+                    [class.wbs-expandable]="(node.children?.length ?? 0) > 0"
+                    (click)="toggleNode(node.key)"
+                >
+                    <span class="wbs-node-label">{{ node.label }}</span>
+                    <i
+                        *ngIf="(node.children?.length ?? 0) > 0"
+                        class="pi wbs-node-toggle-icon"
+                        [ngClass]="node.expanded ? 'pi-chevron-down' : 'pi-chevron-right'"
+                    ></i>
+                </button>
+            </ng-template>
+        </p-organizationChart>
+    </div>
+
+    <p-dialog
+        header="Add Work Package"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+        [closable]="true"
+        [visible]="showAddDialog()"
+        (visibleChange)="showAddDialog.set($event)"
+        [style]="{ width: '28rem' }"
+    >
+        <div class="wbs-form-grid">
+            <label for="phaseSelect">Phase</label>
+            <p-dropdown
+                inputId="phaseSelect"
+                [options]="phaseOptions()"
+                optionLabel="label"
+                optionValue="value"
+                [showClear]="false"
+                [(ngModel)]="selectedPhaseKey"
+                placeholder="Select phase"
+            ></p-dropdown>
+
+            <label for="wpName">Work Package Name</label>
+            <input id="wpName" pInputText type="text" [(ngModel)]="newWorkPackageName" placeholder="Enter work package name" />
+        </div>
+
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="Cancel" class="p-button-text" (click)="closeAddDialog()"></button>
+            <button pButton type="button" label="Add" (click)="addWorkPackage()" [disabled]="!selectedPhaseKey() || !newWorkPackageName().trim()"></button>
+        </ng-template>
+    </p-dialog>
+</div>
+
